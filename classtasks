@@ -117,3 +117,24 @@ button -label "ChooseYourChallenger" -command "createChallenger()";
 
 setParent ..;
 showWindow ChallengerUI;
+
+
+
+// Add a "move" attribute to the builder cube
+addAttr -ln "move" -at double -dv 2 $builder[0];
+setAttr -e -keyable true ($builder[0] + ".move");
+
+// Get user input from builderControl
+int $cubes = `getAttr builderControl.cubes`;
+float $move = `getAttr builderControl.moveY`;
+
+// Create cubes (spheres here) in a loop
+for ($i = 0; $i < $cubes; $i++) {
+    print ("Creating sphere " + $i + "\n");
+
+    // Create sphere
+    string $sphere[] = `polySphere`;
+
+    // Move it up in Y by i * move value
+    setAttr ($sphere[0] + ".translateY") ($i * $move);
+};
